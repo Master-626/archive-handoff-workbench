@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="desk-token" content="{{TOKEN}}"><meta name="theme-color" content="#38356f">
+<title>Handoff desk | Archive Handoff Workbench</title>
+<link href="/mark.svg" rel="icon" type="image/svg+xml"><link rel="stylesheet" href="/desk.css"><script src="/desk.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#workflow">Skip to handoff</a>
+<header><div class="mast wrap"><a class="brand" href="#top"><img src="/mark.svg" alt="" width="36" height="36"><span>Archive Handoff <b>Workbench</b></span></a>
+<nav aria-label="Desk sections"><a href="#workflow">Handoff</a><a href="#findings">Findings</a><a href="#evidence">Evidence</a></nav>
+<span class="local"><i></i> Local session</span></div></header>
+<main id="top" class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="hero-copy"><div class="hero-line"><span class="sheet">Field desk</span><span class="dotline"></span><span>Digital preservation</span></div>
+<h1 id="title">Handoff desk</h1><p>Fingerprint the sender. Read the receiver.<br class="mobile-only"> Keep the evidence.</p></div>
+<svg class="art" viewBox="0 0 410 147" role="img" aria-label="Two archival volumes connected by an evidence trail">
+<defs><pattern id="dots" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.8" fill="#7672a8"/></pattern></defs>
+<rect x="4" y="2" width="400" height="140" fill="url(#dots)" opacity=".45"/>
+<g fill="none" stroke="#b8b2ef" stroke-width="2.5" stroke-linejoin="round">
+<path d="M117 92v11l40 24 38-23 42 22 38-24V88" stroke-dasharray="4 5"/>
+<g transform="translate(28 5)"><path fill="#534e8a" d="m8 51 76-40 77 34-76 44z"/><path fill="#322f66" d="m8 51 77 38 76-44v35l-76 46L8 87z"/>
+<path d="m85 89 0 37M16 67l60 29m-60-19 60 29"/><path stroke="#e1bb80" stroke-width="4" d="m102 91 25-14"/>
+<path fill="#827bb4" d="m33 50 49-25 44 19-49 28z"/><path stroke="#ece9ff" d="m63 54 34-18m-24 23 33-18"/></g>
+<g transform="translate(214 10)"><path fill="#736b9e" d="m8 51 76-40 77 34-76 44z"/><path fill="#3c386e" d="m8 51 77 38 76-44v35l-76 46L8 87z"/>
+<path d="m85 89 0 37M16 67l60 29m-60-19 60 29"/><path stroke="#e1bb80" stroke-width="4" d="m102 91 25-14"/>
+<path fill="#595187" d="m33 50 49-25 44 19-49 28z"/><path stroke="#ece9ff" d="m63 54 34-18m-24 23 33-18"/></g></g>
+<circle cx="195" cy="104" r="4" fill="#e1bb80"/></svg>
+</section>
+<section id="workflow" aria-label="Handoff workflow">
+<div class="flow">
+<article class="side" id="sender-side"><div class="stage"><span class="num">01</span><span>Sender index</span><span class="badge" id="sender-badge">Not indexed</span></div>
+<h2 id="sender-name">Sender</h2><p class="stat" id="sender-stat">Read the source volume and seal a portable manifest.</p>
+<div class="actions"><button id="sender-button" class="btn" disabled>Index sender</button><a id="sender-download" class="download" hidden>Manifest JSON</a></div>
+</article>
+<article class="side" id="receiver-side"><div class="stage"><span class="num">02</span><span>Receiver check</span><span class="badge" id="receiver-badge">Waiting</span></div>
+<h2 id="receiver-name">Receiver</h2><p class="stat" id="receiver-stat">Compare the receiver with the sealed sender index.</p>
+<div class="actions"><button id="receiver-button" class="btn" disabled>Verify receiver</button><label class="policy">Policy <select id="policy"><option value="exact">Exact match</option><option value="allow-extra">Allow extra files</option></select></label></div>
+</article></div>
+<div id="progress" class="notice" hidden><span id="progress-text"></span><button id="pause" class="btn mini">Pause after this file</button></div>
+<div id="error" class="notice error" role="alert" hidden></div><div id="issues" class="notice error" hidden></div>
+</section>
+<div class="lower"><section id="findings" class="ledger"><div class="sect"><div class="icon ledger-i" aria-hidden="true">≡</div><h2>Comparison ledger</h2><span id="verdict" class="badge">No receipt</span></div>
+<p id="ledger-note" class="note">Verify the receiver to see which paths differ.</p>
+<div class="counts" aria-label="Comparison counts"><div><strong id="matched-count">–</strong><span><i class="sig good"></i>Matched</span></div><div><strong id="missing-count">–</strong><span><i class="sig missing"></i>Missing</span></div><div><strong id="changed-count">–</strong><span><i class="sig changed"></i>Changed</span></div><div><strong id="extra-count">–</strong><span><i class="sig extra"></i>Extra</span></div></div>
+<div class="list-head"><h3>Path findings</h3><label><span class="sr">Filter path findings</span><select id="filter"><option value="all">All differences</option><option value="missing">Missing</option><option value="changed">Changed</option><option value="extra">Extra</option></select></label></div>
+<div id="rows"></div><p id="rows-note" class="footnote"></p>
+</section>
+<aside id="evidence"><div class="sect"><div class="icon seal-i" aria-hidden="true">◇</div><h2>Evidence file</h2></div><p class="note">Share the sender pin separately from the manifest.</p>
+<div class="pin"><span>Sender SHA-256 pin</span><code id="sender-pin">Available after indexing.</code></div>
+<div id="evidence-links" class="evidence-links"></div>
+<h3 class="history-h">Receipt history</h3><div id="history"><span class="note">No receipts in this workspace.</span></div>
+</aside></div>
+<footer><span>Archive Handoff Workbench</span><span>Read-only payloads <b>/</b> SHA-256 <b>/</b> Offline</span></footer>
+<noscript>Enable JavaScript in this browser, or use the offline CLI to scan and compare.</noscript>
+<div class="sr" role="status" aria-live="polite" id="announce"></div>
+</main></body></html>

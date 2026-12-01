@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools==75.8.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "archive-handoff-workbench"
+version = "1.0.0"
+description = "Offline, read-only archive handoff acceptance with resumable scans and replayable receipts."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{name = "Master-626"}]
+license = {text = "MIT"}
+keywords = ["archives", "fixity", "digital preservation", "checksums"]
+dependencies = []
+
+[project.scripts]
+ahw = "archive_handoff.cli:main"
+
+[project.urls]
+Repository = "https://github.com/Master-626/archive-handoff-workbench"
+Documentation = "https://github.com/Master-626/archive-handoff-workbench#readme"
+Issues = "https://github.com/Master-626/archive-handoff-workbench/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+archive_handoff = ["assets/*"]
+

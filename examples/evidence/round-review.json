@@ -1,0 +1,59 @@
+{
+  "counts": {
+    "cleared": 3,
+    "introduced": 0,
+    "persistent": 0
+  },
+  "current_digest": "c6f5b0b0b6920c0086b5db0fa5c693db2e2e226edd508dee5e774e210052bbe6",
+  "current_verdict": "accepted",
+  "paths": [
+    {
+      "after": null,
+      "before": {
+        "actual": {
+          "sha256": "f2b46c9b8028a9a52706d16460a02c5f445a2488f62d630bc5f83215b5651ef0",
+          "size": 52
+        },
+        "expected": {
+          "sha256": "2da2e2a336e0937d2dada4900d015a8c0752c4194345c629749ebf48a7e2b987",
+          "size": 52
+        },
+        "path": "catalog/reels.tsv",
+        "status": "changed"
+      },
+      "path": "catalog/reels.tsv",
+      "transition": "cleared"
+    },
+    {
+      "after": null,
+      "before": {
+        "actual": null,
+        "expected": {
+          "sha256": "f97877e68269176298a9fde92a04a2cdecb4704c469e2f29993789c06c82946b",
+          "size": 46
+        },
+        "path": "docs/transcript.txt",
+        "status": "missing"
+      },
+      "path": "docs/transcript.txt",
+      "transition": "cleared"
+    },
+    {
+      "after": null,
+      "before": {
+        "actual": {
+          "sha256": "6e1c573756ef94e17b45de29112b44ba19fac185405eca22af0c9dd0dd6f65f2",
+          "size": 23
+        },
+        "expected": null,
+        "path": "incoming/transfer-note.txt",
+        "status": "extra"
+      },
+      "path": "incoming/transfer-note.txt",
+      "transition": "cleared"
+    }
+  ],
+  "policy": "exact",
+  "previous_digest": "2af873f125d23ccfa350a0aa44a78fa0b44d598511fd3ac7ef4825b40822565e",
+  "sender_digest": "a796d476c7c508af08ea0e99b8cb7849e86dc9580403548b5170e6a3fcf64b88"
+}
