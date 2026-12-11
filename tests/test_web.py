@@ -76,7 +76,9 @@ class WebDeskTests(unittest.TestCase):
         with patch.object(engine, "run_task", wait_then_run):
             self.desk.action("sender")
             self.assertTrue(started.wait(4))
-            self.desk.action("pause"); go.set(); self.desk.worker.join(10)
+            self.desk.action("pause")
+            go.set()
+            self.desk.worker.join(10)
         before = self.desk.snapshot()["sender"]
         self.assertEqual(before["state"], "paused")
         desk2 = web.Desk(self.sender, self.receiver, self.store)

@@ -8,6 +8,8 @@ import sys
 import tempfile
 import unittest
 
+import archive_handoff
+
 HERE = Path(__file__).resolve().parents[1]
 VERIFY = HERE / "tools" / "verify_handoff.py"
 
@@ -20,7 +22,12 @@ class HandoffScenarios(unittest.TestCase):
         self.cli("demo", "kit")
 
     def run_cmd(self, command, code):
-        p = subprocess.run(command, cwd=self.home, text=True, capture_output=True)
+        env = os.environ.copy()
+        source = str(Path(archive_handoff.__file__).resolve().parents[1])
+        env["PYTHONPATH"] = os.pathsep.join(
+            part for part in (source, env.get("PYTHONPATH", "")) if part
+        )
+        p = subprocess.run(command, cwd=self.home, env=env, text=True, capture_output=True)
         self.assertEqual(p.returncode, code, (command, p.stdout, p.stderr))
         return p
 
