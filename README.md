@@ -53,6 +53,7 @@ python verify_handoff.py Saltline/evidence/sender.json Saltline/receiver-drift -
 | `audit` | Recompute a receipt from **both saved manifests**; unlike the standalone verifier, this does not reread the media. |
 | `compare`, `audit`, standalone verifier | Exit **0** accepted, **1** rejected, **2** no valid decision (bad evidence, pin, policy or I/O). |
 | `desk` | Loopback-only browser UI, no external assets. Desktop and mobile-width review, resumable scans, evidence downloads and historical receipts. |
+| `summary MANIFEST` | Validate a sealed manifest and report its content digest, file count, total bytes and extension counts without opening the archive. |
 
 ## Know what is being accepted
 
@@ -67,6 +68,11 @@ python -m pip install build==1.2.2.post1 setuptools==75.8.0 wheel==0.45.1
 python tools/build_wheel.py --out dist
 python -m pip install --no-index --find-links dist archive-handoff-workbench
 python -m unittest discover -s tests -v
+
+# Optional developer checks (pytest and Ruff):
+python -m pip install -e ".[dev]"
+ruff check .
+pytest -q
 ```
 
 The build compares **two clean wheel builds byte-for-byte** with a fixed timestamp. CI exercises Windows, Linux and macOS, including fresh-process CLI replay and the isolated verifier. [Workflow runs](https://github.com/Master-626/archive-handoff-workbench/actions/workflows/ci.yml).
