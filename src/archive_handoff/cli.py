@@ -22,6 +22,7 @@ def parser():
     c = cmd("resume", "Continue the original task after a pause or process loss.", "ledger")
     c.add_argument("--max-files", type=int)
     cmd("status", "Inspect durable progress and any blocking paths.", "ledger")
+    cmd("summary", "Summarize a sealed manifest without reading the archive.", "manifest")
     cmd("export", "Seal the completed snapshot into a NEW portable manifest.", "ledger", "output")
     c = cmd("compare", "Compare two sealed manifests and issue a NEW receipt.", "sender", "receiver", "output")
     c.add_argument("--pin", help="Trusted digest of the sender manifest, supplied separately.")
@@ -63,6 +64,8 @@ def execute(a):
         if state["issues"]:
             state["details"] = engine.task_issues(a.ledger)
         return state, 2 if state["state"] == "blocked" else 0
+    if a.cmd == "summary":
+        return formats.manifest_summary(formats.read_manifest(a.manifest)), 0
     if a.cmd == "export":
         _safe_export(a.output, engine.task_status(a.ledger)["root"])
         doc = formats.build_manifest(engine.task_entries(a.ledger))

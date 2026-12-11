@@ -121,6 +121,25 @@ def build_manifest(entries):
                   "entries": sorted((dict(r) for r in rows), key=lambda r: r["path"])})
 
 
+def manifest_summary(manifest):
+    """Return compact, deterministic inventory statistics for a validated manifest."""
+    doc = validate_manifest(manifest)
+    extensions = {}
+    total_bytes = 0
+    for row in doc["entries"]:
+        total_bytes += row["size"]
+        name = row["path"].rsplit("/", 1)[-1]
+        suffix = Path(name).suffix.lower()
+        label = suffix if suffix else "[no extension]"
+        extensions[label] = extensions.get(label, 0) + 1
+    return {
+        "digest": doc["digest"],
+        "files": len(doc["entries"]),
+        "total_bytes": total_bytes,
+        "extensions": dict(sorted(extensions.items())),
+    }
+
+
 def validate_manifest(doc, pin=None):
     _keys(doc, "format algorithm entries digest")
     if doc["format"] != MANIFEST or doc["algorithm"] != "sha256":
