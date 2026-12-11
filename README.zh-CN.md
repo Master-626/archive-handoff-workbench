@@ -47,6 +47,7 @@ ahw compare Saltline/evidence/s.json Saltline/evidence/r.json Saltline/evidence/
 python verify_handoff.py Saltline/evidence/s.json Saltline/receiver-drift --receipt Saltline/evidence/r.receipt.json --policy exact --pin a796d476c7c508af08ea0e99b8cb7849e86dc9580403548b5170e6a3fcf64b88
 ```
 
+* `ahw summary 清单.json` 可离线校验清单并汇总内容摘要、文件数、总字节数及扩展名计数；不读取档案目录。
 * 默认 `exact`：缺失、改动、多出任意一项均拒收。`allow-extra` 只允许额外文件，差异仍完整列出。
 * 第二次交付请使用新的数据库、清单与回执文件名。`ahw audit` 从两份已保存的清单重算回执；独立脚本从接收盘重读字节。复核两份回执后，`ahw rounds 旧回执 新回执` 列出已清除、新引入和持续存在的路径差异。
 * 比对与复核退出码：**0 通过，1 有效拒收，2 无法作出有效判定**。任务暂停不是验收结论。中断可从上个完整文件继续，当前未完成文件从头读。初次目录枚举尚未提交时，请用新的任务文件重建。
@@ -63,6 +64,11 @@ python -m pip install build==1.2.2.post1 setuptools==75.8.0 wheel==0.45.1
 python tools/build_wheel.py --out dist
 python -m pip install --no-index --find-links dist archive-handoff-workbench
 python -m unittest discover -s tests -v
+
+# 可选开发检查（pytest 与 Ruff）
+python -m pip install -e ".[dev]"
+ruff check .
+pytest -q
 ```
 
 构建脚本在两个干净目录中分别构建，逐字节比较 wheel；[CI](https://github.com/Master-626/archive-handoff-workbench/actions/workflows/ci.yml) 覆盖 Linux、Windows、macOS。[MIT 许可](LICENSE)。代码与合成材料为本项目制作，开发中使用了 AI 辅助；截图和无声视频均来自真实运行。
